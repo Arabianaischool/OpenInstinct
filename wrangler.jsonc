@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openinstinct",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "PERSONAL_AGENT", "class_name": "PersonalAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PersonalAgent"] }]
+}

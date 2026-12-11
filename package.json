@@ -1,0 +1,33 @@
+{
+  "name": "openinstinct",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit && wrangler deploy --dry-run"
+    ,"test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.0",
+    "@ai-sdk/openai-compatible": "^3.0.0",
+    "@ai-sdk/provider": "^4.0.22",
+    "@modelcontextprotocol/client": "2.4.0",
+    "agents": "^0.36.0",
+    "ai": "^7.1.4",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DASHBOARD_PASSWORD": {
+        "description": "Choose a unique random password of at least 16 characters. Save it securely: it protects the dashboard and encrypts stored bot and model credentials."
+      }
+    }
+  }
+}
